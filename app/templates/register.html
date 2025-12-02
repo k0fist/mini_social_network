@@ -1,0 +1,22 @@
+{% extends "layout.html" %}
+{% block content %}
+
+<h2>Регистрация</h2>
+
+<form method="POST">
+    <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+    <div>
+        <label>Логин:</label>
+        <input name="username">
+    </div>
+    <div>
+        <label>Пароль:</label>
+        <input name="password" type="password">
+    </div>
+
+    <button type="submit">Создать аккаунт</button>
+</form>
+
+<p>Есть аккаунт? <a href="/login">Войти</a></p>
+
+{% endblock %}

@@ -1,0 +1,34 @@
+# Python
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+
+# Virtual environments
+venv/
+env/
+.venv/
+
+# SQLite DB (если не хочешь хранить в репозитории)
+app.db
+instance/
+
+# Environment variables
+.env
+*.env
+.env.*
+
+# IDE configs
+.idea/
+.vscode/
+*.iml
+
+# Logs
+*.log
+
+# OS-specific
+.DS_Store
+Thumbs.db
+
+# Alembic cache
+migrations/__pycache__/

@@ -1,0 +1,30 @@
+{% extends "layout.html" %}
+{% block content %}
+
+<div class="post">
+    <b>{{ post.author.username }}</b>
+    <p>{{ post.text }}</p>
+</div>
+<form action="/like/{{ post.id }}" method="POST">
+    <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+    {% if post.liked_by_me %}
+        <button>❤️ {{ post.likes_count }}</button>
+    {% else %}
+        <button>🤍 {{ post.likes_count }}</button>
+    {% endif %}
+</form>
+<h3>Комментарии:</h3>
+
+{% for comment in comments %}
+<div class="comment">
+    <b>{{ comment.author.username }}</b> {{ comment.text }}
+</div>
+{% endfor %}
+
+<form method="POST">
+    <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+    <textarea name="text"></textarea>
+    <button type="submit">Отправить</button>
+</form>
+
+{% endblock %}

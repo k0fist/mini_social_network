@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <title>{{ title or "Соцсеть" }}</title>
+    <style>
+        body { font-family: sans-serif; max-width: 600px; margin: 20px auto; }
+        .post, .comment, .card { padding: 15px; border: 1px solid #ddd; margin-bottom: 15px; border-radius: 8px; }
+        nav a { margin-right: 10px; }
+    </style>
+</head>
+<body>
+
+<nav>
+    <a href="/feed">Лента</a>
+    <a href="/create">Новый пост</a>
+    <a href="/profile">Профиль</a>
+    <a href="/logout">Выйти</a>
+</nav>
+
+<hr>
+
+{% block content %}{% endblock %}
+
+</body>
+</html>

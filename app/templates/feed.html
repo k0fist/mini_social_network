@@ -1,0 +1,25 @@
+{% extends "layout.html" %}
+{% block content %}
+
+<h2>Лента</h2>
+
+{% for post in posts %}
+<div class="post">
+    <b>{{ post.author.username }}</b>
+    <p>{{ post.text }}</p>
+    <small>{{ post.created_at }}</small>
+
+    <form action="/like/{{ post.id }}" method="POST">
+        <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+        {% if post.liked_by_me %}
+            <button>❤️ {{ post.likes_count }}</button>
+        {% else %}
+            <button>🤍 {{ post.likes_count }}</button>
+        {% endif %}
+    </form>
+
+    <a href="/post/{{ post.id }}">Комментарии ({{ post.comments_count }})</a>
+</div>
+{% endfor %}
+
+{% endblock %}

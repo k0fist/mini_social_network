@@ -1,0 +1,12 @@
+{% extends "layout.html" %}
+{% block content %}
+
+<h2>Новый пост</h2>
+
+<form method="POST">
+    <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+    <textarea name="text" rows="4" style="width:100%;"></textarea>
+    <button type="submit">Опубликовать</button>
+</form>
+
+{% endblock %}
